@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Browse Jobs</title>
+</head>
+<body>
+    <section>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+            <div>
+                <h2 class="fw-bold text-primary mb-1">Available Jobs</h2>
+                <p class="text-muted mb-0">Find your dream role today</p>
+            </div>
+            <form class="d-flex" action="/student/jobs" method="get">
+                <div class="input-group shadow-sm border-radius-lg overflow-hidden">
+                    <span class="input-group-text bg-white border-0 text-muted"><i class="bi bi-search"></i></span>
+                    <input class="form-control border-0" type="search" placeholder="Search title or company..." name="keyword" th:value="${keyword}">
+                    <button class="btn btn-primary-custom rounded-0 m-0" type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" th:each="job : ${jobs}">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="card-body p-4 flex-grow-1">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-light rounded-circle p-3 me-3 text-primary">
+                                <i class="bi bi-building fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0 text-dark" th:text="${job.title}"></h5>
+                                <span class="text-muted small fw-semibold"><span th:text="${job.company}"></span> &bull; <i class="bi bi-geo-alt-fill text-danger ms-1"></i> <span th:text="${job.location}"></span></span>
+                            </div>
+                        </div>
+                        <p class="card-text text-secondary line-clamp-3 mb-0" th:text="${job.description}" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;"></p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 p-4 pt-0">
+                        <a th:href="@{'/student/jobs/apply/' + ${job.id}}" class="btn btn-primary-custom w-100">Apply Now <i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(jobs)}" class="col-12">
+                <div class="text-center py-5 bg-white rounded-4 shadow-sm border">
+                    <i class="bi bi-search text-muted fs-1 mb-3 d-block"></i>
+                    <h5 class="fw-bold">No jobs found.</h5>
+                    <p class="text-muted">Try adjusting your search keywords.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

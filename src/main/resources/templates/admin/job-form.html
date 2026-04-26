@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Job Form</title>
+</head>
+<body>
+    <section>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="card-header bg-transparent border-0 px-5 pt-5 pb-0">
+                        <h3 class="fw-bold text-primary mb-0" th:text="${job.id == null ? 'Create a New Job Listing' : 'Edit Job Listing'}"></h3>
+                    </div>
+                    <div class="card-body p-5">
+                        <form th:action="@{/admin/jobs/save}" method="post" th:object="${job}">
+                            <input type="hidden" th:field="*{id}">
+                            <input type="hidden" th:field="*{postedDate}">
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-secondary">Job Title</label>
+                                <input type="text" th:field="*{title}" class="form-control form-control-lg" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-secondary">Company Name</label>
+                                <input type="text" th:field="*{company}" class="form-control form-control-lg" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-secondary">Location</label>
+                                <input type="text" th:field="*{location}" class="form-control form-control-lg" placeholder="e.g. New York, NY" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-secondary">Job Description</label>
+                                <textarea th:field="*{description}" class="form-control" rows="6" placeholder="Detail the requirements and responsibilities..." required></textarea>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary-custom flex-grow-1"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Publish Job</button>
+                                <a href="/admin/dashboard" class="btn btn-light shadow-sm flex-grow-0 px-4">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

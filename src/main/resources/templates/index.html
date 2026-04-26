@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ADCS Placement System - Shape Your Future</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+
+    <!-- Transparent Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom shadow-sm" style="background: rgba(255,255,255,0.9) !important;">
+        <div class="container py-2">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img th:src="@{/images/logo.png}" alt="ADCS Logo" height="40" class="me-2 rounded shadow-sm">
+                <span class="fw-bold fs-4" style="background: linear-gradient(90deg, #4f46e5, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ADCS Placement</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold">
+                    <li class="nav-item me-3"><a class="nav-link text-dark" href="#about">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link text-dark" href="#features">Features</a></li>
+                    <li class="nav-item me-3"><a class="nav-link text-dark" href="#support">Support</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-outline-primary rounded-pill px-4" href="/login">Sign In</a></li>
+                    <li class="nav-item ms-2"><a class="btn btn-primary-custom rounded-pill px-4 shadow" href="/register">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-blob"></div>
+        <div class="container position-relative z-1">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6 animate-fade-in pt-5 pt-lg-0 text-center text-lg-start">
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3 fw-bold border border-primary border-opacity-25"><i class="bi bi-stars me-1"></i> The Premier Hiring Platform</span>
+                    <h1 class="display-3 fw-bolder mb-4 text-dark" style="line-height: 1.2;">Discover Your Dream Career with <span class="text-primary">ADCS</span></h1>
+                    <p class="lead text-secondary mb-5 pe-lg-5">Connecting top-tier talent with the world's most innovative companies. Explore thousands of jobs across multiple cities and track your applications in real-time. <strong>You must register to enter the portal.</strong></p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                        <a href="/register" class="btn btn-primary-custom btn-lg"><i class="bi bi-rocket-takeoff-fill me-2"></i> Create an Account</a>
+                        <a href="/login" class="btn btn-light btn-lg shadow-sm border"><i class="bi bi-door-open-fill me-2"></i> Log In</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block animate-fade-in" style="animation-delay: 0.2s;">
+                    <!-- Floating UI Cards representing the app -->
+                    <div class="position-relative">
+                        <div class="glass-card p-4 mx-auto w-75 shadow-lg position-relative z-2" style="transform: rotate(2deg);">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-white rounded p-2 me-3"><i class="bi bi-briefcase-fill"></i></div>
+                                <div><h5 class="mb-0 fw-bold">Software Engineer</h5><small class="text-muted">TechCorp • New York</small></div>
+                            </div>
+                            <div class="progress mb-2" style="height: 8px;"><div class="progress-bar bg-success w-75"></div></div>
+                            <small class="text-success fw-bold">Application Status: Shortlisted</small>
+                        </div>
+                        <div class="glass-card p-4 mx-auto w-75 shadow-lg position-absolute top-50 start-0 translate-middle-y z-1" style="transform: rotate(-3deg) translateX(-20px) translateY(80px); opacity: 0.9;">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-info text-white rounded p-2 me-3"><i class="bi bi-bar-chart-fill"></i></div>
+                                <div><h5 class="mb-0 fw-bold">Data Scientist</h5><small class="text-muted">DataWorks • Boston</small></div>
+                            </div>
+                            <small class="text-warning fw-bold">Application Status: Pending</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6">Why Choose ADCS?</h2>
+                <p class="text-muted">Built with top-class security and a beautiful user experience.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center h-100 bg-light">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex p-3 mb-4 fs-3 shadow"><i class="bi bi-shield-check"></i></div>
+                        <h4 class="fw-bold">Top-Class Security</h4>
+                        <p class="text-muted">Advanced JS password validation, strict CSP headers, and bulletproof CSRF protection to keep your data safe.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center h-100 bg-light">
+                        <div class="bg-success text-white rounded-circle d-inline-flex p-3 mb-4 fs-3 shadow"><i class="bi bi-globe-americas"></i></div>
+                        <h4 class="fw-bold">Global Opportunities</h4>
+                        <p class="text-muted">Apply for roles across the globe. Our database features hundreds of roles in varying cities.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center h-100 bg-light">
+                        <div class="bg-danger text-white rounded-circle d-inline-flex p-3 mb-4 fs-3 shadow"><i class="bi bi-robot"></i></div>
+                        <h4 class="fw-bold">AI Support</h4>
+                        <p class="text-muted">Got a question? Our 24/7 AI-driven support and mail center is here to guide your career path.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Support -->
+    <footer id="support" class="custom-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h3 class="fw-bold mb-3 d-flex align-items-center">
+                        <img th:src="@{/images/logo.png}" alt="Logo" height="30" class="me-2 rounded bg-white p-1"> ADCS
+                    </h3>
+                    <p class="text-white-50">Shaping the future of recruitment through advanced technology and secure, seamless user experiences.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5 class="fw-bold mb-3">Contact Support</h5>
+                    <p class="text-white-50"><i class="bi bi-envelope-fill me-2"></i> support@adcs-placements.com</p>
+                    <p class="text-white-50"><i class="bi bi-telephone-fill me-2"></i> +1 (800) 123-4567</p>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center text-white-50 pt-3">
+                <small>&copy; 2026 ADCS Placement System. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Support FAB across the whole app -->
+    <div class="ai-fab" data-bs-toggle="modal" data-bs-target="#aiModal" title="Need Help? Chat with AI">
+        <i class="bi bi-robot"></i>
+    </div>
+
+    <!-- AI Modal -->
+    <div class="modal fade" id="aiModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-primary text-white border-0 py-3">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-robot me-2"></i>ADCS AI Assistant</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 bg-light" id="chatHistory" style="max-height: 400px; overflow-y: auto;">
+                    <div class="chat-bubble-ai">
+                        Hi! I am the ADCS AI Assistant. Let me know if you need any help with your portal today.
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light p-3">
+                    <div class="input-group">
+                        <input type="text" id="chatInput" class="form-control border-0 shadow-sm" placeholder="Ask something...">
+                        <button class="btn btn-primary-custom m-0 rounded-end" id="btnSendChat"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AI Chat JS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const btnSend = document.getElementById("btnSendChat");
+            const input = document.getElementById("chatInput");
+            const chatHistory = document.getElementById("chatHistory");
+
+            if(btnSend && input) {
+                btnSend.addEventListener("click", sendMessage);
+                input.addEventListener("keypress", function(e) {
+                    if (e.key === "Enter") sendMessage();
+                });
+            }
+
+            function sendMessage() {
+                const text = input.value.trim();
+                if (!text) return;
+                
+                // Add user message to UI
+                const userDiv = document.createElement("div");
+                userDiv.className = "chat-bubble-user";
+                userDiv.innerText = text;
+                chatHistory.appendChild(userDiv);
+                
+                input.value = "";
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+
+                // Add loading indicator
+                const loadingDiv = document.createElement("div");
+                loadingDiv.className = "chat-bubble-ai text-muted";
+                loadingDiv.innerHTML = "<i class='bi bi-three-dots text-primary fs-5'></i>";
+                chatHistory.appendChild(loadingDiv);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+
+                fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: text })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    chatHistory.removeChild(loadingDiv);
+                    const aiDiv = document.createElement("div");
+                    aiDiv.className = "chat-bubble-ai";
+                    aiDiv.innerText = data.response;
+                    chatHistory.appendChild(aiDiv);
+                    chatHistory.scrollTop = chatHistory.scrollHeight;
+                })
+                .catch(err => {
+                    chatHistory.removeChild(loadingDiv);
+                    const errDiv = document.createElement("div");
+                    errDiv.className = "chat-bubble-ai text-danger";
+                    errDiv.innerText = "Connection error. Please try again.";
+                    chatHistory.appendChild(errDiv);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
